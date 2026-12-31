@@ -7,6 +7,10 @@ const RAW=String.raw`
 加入主畫面|Add to home screen|ホーム画面に追加|Zum Startbildschirm
 有新版本可以用。|A new version is ready.|新しいバージョンがあります。|Eine neue Version ist da.
 更新|Update|更新|Aktualisieren
+全螢幕|Full screen|全画面|Vollbild
+離開全螢幕|Exit full screen|全画面を終了|Vollbild beenden
+設定|Settings|設定|Mehr
+收起|Less|閉じる|Weniger
 設定和收藏只存在這台裝置。|Settings and your album stay on this device.|設定とアルバムはこの端末にだけ保存されます。|Einstellungen und Album bleiben auf diesem Gerät.
 點圖示就能打開，和 App 一樣是全螢幕|Opens from its icon, full screen like an app|アイコンから開けて、アプリのように全画面で使えます|Öffnet über das Symbol im Vollbild wie eine App
 沒有網路也能練習|Works without internet|ネットがなくても練習できます|Funktioniert auch ohne Internet

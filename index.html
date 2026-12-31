@@ -15,12 +15,13 @@
 <div id="update" class="beta-update" role="status" hidden><span>有新版本可以用。</span><button type="button" id="updateNow" class="y">更新</button></div>
 <main id="app">
 <div id="left">
-<div id="stage"><canvas id="scene" role="img" aria-label="角色在風景中跟著節拍前進，點一下開始或停止"></canvas><div class="hud px"><div><span id="purse"><canvas class="disc" id="disc" width="20" height="20"></canvas><b id="coins">0</b></span><b id="gait">休息中</b></div><div id="sky"></div></div><div id="eggToast" role="status" hidden></div><button id="zoom" aria-pressed="false">放大場景</button></div>
+<div id="stage"><canvas id="scene" role="img" aria-label="角色在風景中跟著節拍前進，點一下開始或停止"></canvas><div class="hud px"><div><span id="purse"><canvas class="disc" id="disc" width="20" height="20"></canvas><b id="coins">0</b></span><b id="gait">休息中</b></div><div id="sky"></div></div><div id="eggToast" role="status" hidden></div><button type="button" id="zoom" aria-pressed="false">全螢幕</button></div>
 <section class="deck" aria-label="節拍器">
 <div class="main"><div class="num"><span id="bpmunit" aria-hidden="true">♩</span><span class="note-eq" aria-hidden="true">=</span><input id="bpm" class="px" type="number" min="20" max="300" step="0.01" value="92" inputmode="decimal" aria-label="速度 BPM（可直接輸入）" title="點擊數字輸入 BPM"><span class="px bpm-caption">BPM</span></div><button class="y" id="play">開始</button><button id="tap">跟著點 4 下</button></div>
-<div class="speed"><div class="steps"><button data-d="-5">−5</button><button data-d="-1">−1</button></div><input type="range" id="tempo" min="20" max="300" step="1" aria-label="速度"><div class="steps"><button data-d="1">＋1</button><button data-d="5">＋5</button></div></div>
+<button type="button" id="more" aria-expanded="false" aria-controls="speed quick" hidden>設定</button>
+<div class="speed" id="speed"><div class="steps"><button data-d="-5">−5</button><button data-d="-1">−1</button></div><input type="range" id="tempo" min="20" max="300" step="1" aria-label="速度"><div class="steps"><button data-d="1">＋1</button><button data-d="5">＋5</button></div></div>
 <div id="cells" role="group" aria-label="節拍指示"></div>
-<div class="quick">
+<div class="quick" id="quick">
 <label>拍號<select id="group" aria-label="基本拍號"></select></label>
 <label class="tone">音色<select id="tone"><option value="coin">金幣聲</option><option value="wood">木魚</option><option value="beep">電子嗶聲</option><option value="click">短促滴答</option></select></label>
 <label class="vol">音量<input type="range" id="vol" min="0" max="100"></label></div>

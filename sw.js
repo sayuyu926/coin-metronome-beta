@@ -3,17 +3,17 @@
    as a whole. Other sites on the same address have caches too; only names starting with NAME are ever touched here. */
 'use strict';
 const NAME='coin-metronome-beta-files',FILES={
-"app.js":"677831c894313716",
-"beta.css":"9bd9171bdb1487a1",
-"config.js":"1b08c18cb2618fef",
-"dict-beta.js":"a6dc58a1f7fb3b29",
+"app.js":"3049aed4f2958da8",
+"beta.css":"d293661edd8044df",
+"config.js":"650cc06a78a7772c",
+"dict-beta.js":"8006fa78fa54783d",
 "feedback.js":"5423df18e4d2cd53",
 "icons/apple-touch-icon.png":"772b4ba6dc6fc74b",
 "icons/favicon.png":"7f839ce0d306b83f",
 "icons/icon-192.png":"67f6da90f052d328",
 "icons/icon-512.png":"c44033f6375415c6",
 "icons/maskable-512.png":"7e136c207196f494",
-"index.html":"604a219e50b68ff9",
+"index.html":"40b83e07176a2537",
 "install.js":"5292d370faf387d3",
 "manifest.webmanifest":"3627a73402f7ceec",
 "shared/assets/cat.webp":"158f3964de5b62f3",

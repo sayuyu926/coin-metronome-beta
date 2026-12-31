@@ -100,3 +100,87 @@ html{background:var(--bg)}body{background:linear-gradient(var(--bg) 0 90px,var(-
   body.basic .deck{border-top:0;border-left:2px solid var(--edge);gap:8px;padding:10px 14px}
   body.basic .deck>.main{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px}body.basic .main .num{margin:0}body.basic #play,body.basic #tap{min-width:0;min-height:52px;font-size:18px;white-space:normal;line-height:1.15;padding-inline:6px}body.basic #tap{font-size:15px}body.basic #bpm{font-size:42px}body.basic #bpm.precise{font-size:32px}
 }
+
+/* a phone: everything on one screen. The page is as high as the screen and the scene takes what the controls leave */
+@media (max-width:680px) and (orientation:portrait),(max-height:500px) and (orientation:landscape){
+  body.basic{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+  body.basic>*{flex:none}
+  body.basic #app{flex:1 0 auto;display:flex;flex-direction:column;border-top-width:2px}
+  body.basic #left{flex:1 0 auto;display:flex;flex-direction:column}
+  body.basic #stage{flex:1 0 160px;height:auto;min-height:0}
+  #stage>#scene{position:absolute;left:0;top:0}
+  .top{flex-wrap:nowrap;gap:8px;padding:max(5px,env(safe-area-inset-top)) 12px 5px}
+  .top #lang{margin-left:auto;margin-right:0;height:38px;font-size:16px;max-width:46vw}
+  .beta-tag{font-size:13px;padding:0 6px 3px}
+  html[lang=ja] .top h1{font-size:min(18px,4.4vw)}html[lang=ja] .top #lang{max-width:max(28vw,90px)}
+  body.basic .deck{gap:7px;padding:7px 12px 8px}
+  body.basic .main .num{min-height:0}
+  body.basic #bpm{font-size:42px}body.basic #bpm.precise{font-size:34px}.bpm-caption{padding-bottom:0}
+  body.basic #play,body.basic #tap{min-height:48px;line-height:1.15;padding-block:2px 5px}
+  .steps button{min-height:42px}
+  #cells .cell{height:26px}
+  body.basic .quick{grid-template-columns:minmax(0,1.5fr) minmax(0,1.1fr) minmax(0,.8fr);gap:8px;align-items:start}
+  body.basic .quick label,body.basic .quick .vol{grid-column:auto;font-size:13px;line-height:1.35}
+  body.basic .quick select{height:40px;font-size:16px;padding:0 2px 0 5px}body.basic .quick input[type=range]{height:40px;margin:0}
+  .beta-bar{padding:0 12px max(6px,env(safe-area-inset-bottom));gap:4px}.beta-bar::before{display:none}
+  .beta-actions{gap:6px}.beta-actions .view-actions{display:contents}
+  .beta-bar .beta-actions :is(button,#themeBtn){flex:1 1 0;width:0;min-width:0;min-height:52px;padding:4px 2px 6px;flex-direction:column;display:flex;align-items:center;justify-content:center;gap:2px;font-size:14px;line-height:1.15;white-space:normal;text-align:center}
+  .beta-bar .beta-actions :is(button,#themeBtn)[hidden]{display:none}
+  .beta-actions img,.beta-actions .disc{width:20px;height:20px}#themeBtn::before{width:16px;height:16px;margin:2px}
+  #basicLook::before{content:"";width:24px;height:20px;flex:none;background:url(shared/assets/chars/100.webp) -13px -5px/500px 50px no-repeat;image-rendering:pixelated}
+  .beta-bar .small{font-size:11.5px;line-height:1.3;margin:0}
+  html:is([lang=en],[lang=de],[lang=ja]) .beta-bar .beta-actions :is(button,#themeBtn){font-size:12px}
+}
+@media (max-width:389px) and (orientation:portrait){
+  .beta-bar .beta-actions :is(button,#themeBtn){font-size:13px}html:is([lang=en],[lang=ja]) .beta-bar .beta-actions :is(button,#themeBtn){font-size:12px}
+}
+@media (max-width:420px) and (orientation:portrait){html[lang=de] .beta-bar .beta-actions :is(button,#themeBtn),html[lang=de] body.basic.wide #more{font-size:10px}}
+@media (max-width:360px) and (orientation:portrait){
+  .beta-bar .beta-actions :is(button,#themeBtn){font-size:11.5px}body.basic .quick select{padding-left:2px}html[lang=ja] .top #lang{max-width:78px}html[lang=ja] .top{gap:6px}
+}
+/* a short phone: the number stands beside the two buttons */
+@media (max-width:680px) and (orientation:portrait) and (max-height:610px){
+  body.basic .deck{gap:5px;padding-block:5px 6px}
+  body.basic .deck>.main{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:6px}body.basic .main .num{grid-column:auto}
+  body.basic #bpm{font-size:34px}body.basic #bpm.precise{font-size:26px}.bpm-caption,.note-eq{display:none}
+  body.basic #play{font-size:18px}body.basic #tap{font-size:14px}#cells .cell{height:22px}
+  .beta-bar .beta-actions :is(button,#themeBtn){min-height:38px}.beta-actions :is(img,.disc),#basicLook::before,#themeBtn::before{display:none}
+}
+/* a phone on its side: scene left, controls right */
+@media (max-height:500px) and (orientation:landscape){
+  body.basic #left{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr)}
+  body.basic #stage{min-height:170px}
+  body.basic .deck{border-top:0;border-left:2px solid var(--edge);gap:5px;padding:6px 12px;align-content:center}
+  body.basic .deck>.main{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px}body.basic .main .num{grid-column:auto;margin:0}
+  body.basic #bpm{font-size:36px}body.basic #bpm.precise{font-size:28px}
+  body.basic #play,body.basic #tap{min-width:0;width:100%;min-height:42px;font-size:17px;padding-inline:4px}body.basic #tap{font-size:14px}
+  .steps button{min-height:38px}#cells .cell{height:20px}body.basic .quick select,body.basic .quick input[type=range]{height:36px}
+  .top{padding-block:max(3px,env(safe-area-inset-top)) 3px}.top #lang{height:34px}
+  .beta-bar{display:flex;align-items:center;gap:12px;max-width:none;margin:0;padding:4px 12px max(4px,env(safe-area-inset-bottom));border-top:2px solid var(--edge)}
+  .beta-bar>*{width:auto}.beta-actions{order:0;flex:1}.beta-bar .beta-actions :is(button,#themeBtn){flex-direction:row;min-width:0;min-height:34px;gap:5px}.beta-bar .small{flex:0 1 auto;max-width:30%}
+  .beta-actions :is(img,.disc),#basicLook::before,#themeBtn::before{display:none}
+}
+
+/* full screen, on every device: the scene, and one small row of controls. #more opens the other settings */
+body.basic.wide{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0;overflow:hidden}
+body.basic.wide>:is(.top,.beta-bar){display:none}
+body.basic.wide #app{flex:1;min-height:0;height:auto;display:flex;flex-direction:column;border-top:0}
+body.basic.wide #left{flex:1;min-height:0;display:flex;flex-direction:column}
+body.basic.wide #stage{flex:1 1 0;height:auto;min-height:0}
+.wide #stage>#scene{position:absolute;left:0;top:0}
+.wide .hud{top:max(8px,env(safe-area-inset-top))}.wide #zoom{top:calc(max(8px,env(safe-area-inset-top)) + 40px)}
+body.basic.wide .deck{border-left:0;border-top:2px solid var(--edge);gap:6px;padding:7px 12px max(8px,env(safe-area-inset-bottom));grid-template-columns:minmax(0,560px) auto;justify-content:center}
+body.basic.wide .deck>*{grid-column:1/-1}
+body.basic.wide #cells{order:-1}.wide #cells .cell{height:12px}
+body.basic.wide .deck>.main{grid-column:1;width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px;}
+body.basic.wide .main .num{grid-column:auto;margin:0}.wide :is(.bpm-caption,.note-eq){display:none}
+body.basic.wide #bpm{font-size:32px}body.basic.wide #bpm.precise{font-size:24px}
+body.basic.wide :is(#play,#tap){min-width:0;width:100%;min-height:42px;font-size:17px;line-height:1.1;padding:2px 4px 5px}body.basic.wide #tap{font-size:14px}
+body.basic.wide #tap{white-space:normal}html[lang=de] body.basic.wide #tap{font-size:12px}
+@media (max-width:360px){body.basic.wide #play{font-size:15px}body.basic.wide #tap{font-size:12.5px}html[lang=de] body.basic.wide #tap{font-size:10px}body.basic.wide #bpm{font-size:28px}body.basic.wide #bpm.precise{font-size:21px}body.basic.wide .deck,body.basic.wide .deck>.main{column-gap:5px}body.basic.wide :is(#play,#tap){padding-inline:1px}}
+body.basic.wide #more{grid-column:2;width:auto;justify-self:start;min-height:42px;font-size:14px;line-height:1.1;padding:2px 9px 5px}#more[hidden]{display:none}
+body.basic.wide:not(.more) :is(.speed,.quick){display:none}
+@media (max-height:500px) and (orientation:landscape){
+  body.basic.wide.more .deck{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}body.basic.wide.more .deck>.main{grid-column:1/3}body.basic.wide.more #more{grid-column:3}
+  body.basic.wide.more .speed{grid-column:1;align-self:end}body.basic.wide.more .quick{grid-column:2/-1}
+}

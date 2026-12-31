@@ -132,7 +132,17 @@ for(const b of document.querySelectorAll('.steps button')){
 const setMeter=m=>{if(!own(METER,m)||m===st.meter)return;st.meter=m;rhythmChanged(true);draw()};
 $('group').replaceChildren(...Object.entries(METER).map(([v,m])=>{const o=document.createElement('option');o.value=v;o.textContent=m.name;return o}));$('group').onchange=e=>setMeter(e.target.value);
 $('tone').onchange=e=>{st.tone=e.target.value;draw()};$('vol').oninput=e=>{st.vol=+e.target.value;draw()};
-$('zoom').onclick=e=>{e.stopPropagation();const w=document.body.classList.toggle('wide');$('zoom').textContent=w?'縮小場景':'放大場景';$('zoom').setAttribute('aria-pressed',w)};
+/* the whole screen for the scene, with a small row of controls below it. An iPhone keeps its browser bars: there the page is filled */
+const full=on=>{const c=document.body.classList;if(c.contains('wide')===on)return;c.toggle('wide',on);c.remove('more');$('more').hidden=!on;more();$('zoom').textContent=on?'離開全螢幕':'全螢幕';$('zoom').setAttribute('aria-pressed',on);scrollTo(0,0);
+  try{const d=document,p=on?!d.fullscreenElement&&d.documentElement.requestFullscreen?.({navigationUI:'hide'}):d.fullscreenElement&&d.exitFullscreen();p?.catch?.(()=>{})}catch{}};
+const more=()=>{const on=document.body.classList.contains('more');$('more').textContent=on?'收起':'設定';$('more').setAttribute('aria-expanded',on)};
+$('more').onclick=()=>{document.body.classList.toggle('more');more()};
+$('zoom').onclick=e=>{e.stopPropagation();full(!document.body.classList.contains('wide'))};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)full(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open]'))full(false)});
+/* on a phone all four buttons stand together in one row at the bottom */
+const phone=matchMedia('(max-width:680px) and (orientation:portrait),(max-height:500px) and (orientation:landscape)'),views=document.querySelector('.view-actions'),group=()=>phone.matches?document.querySelector('.beta-actions').prepend(views):document.querySelector('.top').append(views);
+group();phone.addEventListener('change',group);
 /* line the clicks up with outside music: t is when beat 1 was heard, in audio-clock time */
 const lag=()=>ctx.outputLatency||ctx.baseLatency||0;
 const alignAt=t=>{const len=cellLen();t-=lag();if(!playing)running(true);const n=Math.ceil((ctx.currentTime+.03-t)/len);cancelHits();q=[];cell=mod(n,M().cells.length);justStarted=false;next=t+n*len;pump()};
