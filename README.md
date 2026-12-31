@@ -9,6 +9,7 @@
 - `index.html`、`app.js`、`beta.css`：頁面、節拍器和版面
 - `install.js`、`manifest.webmanifest`、`sw.js`、`icons/`：加入主畫面、離線使用、更新
 - `feedback.js`、`tools/feedback-backend.gs`：回饋表，和放在作者 Google 帳號裡的收件程式
+- `guide/`：公開的使用手冊，`guide/` 是一般民眾版，`guide/music/` 是音樂親友版
 - `config.js`：版本號碼，和回饋收件網址
 - `dict-beta.js`：公測版自己的文字（繁中、英、日、德）
 - `shared/`：從開發版複製過來的場景、角色、彩蛋、收藏冊、翻譯和配色，**不要直接修改**；來源版本寫在 `shared/SOURCE.txt`

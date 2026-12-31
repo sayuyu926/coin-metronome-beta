@@ -1,0 +1,32 @@
+/* The two manual pages (guide/, guide/music/). Same colours and pixel font as the metronome; no script. */
+@font-face{font-family:Cubic;src:url(../shared/cubic11.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#e6dcc6,#10132b);--panel:light-dark(#fbf5e6,#1b2044);--field:light-dark(#fffdf6,#12163a);--ink:light-dark(#2c2036,#f4ecd8);--mute:light-dark(#665670,#b9b6d6);--edge:light-dark(#4a3444,#070920);--rule:light-dark(#dccfb1,#343a68);--gold:#f2b93b;--goldlo:#b9761f;--on:#2c1a12;--act:light-dark(#8f2f3c,#f2b93b)}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 18px/1.75 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;padding:0 max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+main{max-width:920px;margin:auto}
+h1,h2,.go,.tag,.steps li::before{font-family:Cubic,"PingFang TC","Noto Sans TC",sans-serif;font-weight:400}
+h1{font-size:clamp(34px,9vw,54px);line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h2{font-size:27px;line-height:1.3;margin:0 0 12px}
+p{margin:0 0 12px}p:last-child{margin-bottom:0}
+a{color:var(--act);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+.tag{display:inline-block;background:var(--gold);color:var(--on);border:2px solid var(--edge);box-shadow:inset 0 -3px var(--goldlo);padding:1px 9px 4px;font-size:16px;line-height:1.3;margin-bottom:14px}
+.go{display:inline-block;background:var(--gold);color:var(--on);border:3px solid var(--edge);box-shadow:inset 0 -5px var(--goldlo);padding:11px 24px 16px;font-size:23px;line-height:1.2;text-decoration:none;margin:8px 0 26px}
+.go:active{box-shadow:inset 0 3px var(--goldlo);padding:14px 24px 13px}
+.small{font-size:16px;color:var(--mute);line-height:1.6}
+.hero{padding:34px 0 26px}
+.shot{display:block;width:min(100%,330px);height:auto;border:3px solid var(--edge);margin:0 auto}
+section{background:var(--panel);border:2px solid var(--edge);padding:20px 20px 22px;margin:0 0 16px}
+ol,ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.steps{counter-reset:n}
+.steps li{counter-increment:n;padding-left:56px;position:relative;min-height:40px}
+.steps li::before{content:counter(n);position:absolute;left:0;top:2px;width:40px;height:40px;display:grid;place-items:center;background:var(--gold);color:var(--on);border:2px solid var(--edge);box-shadow:inset 0 -3px var(--goldlo);font-size:22px;line-height:1}
+b{display:block;font-size:20px;line-height:1.45}
+.dots li{padding-left:22px;position:relative}
+.dots li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:10px;background:var(--gold);border:2px solid var(--goldlo)}
+.after{margin-top:16px}
+table{border-collapse:collapse;width:100%;background:var(--field)}
+th,td{border:1px solid var(--rule);padding:7px 14px;text-align:left}th{font-size:16px;color:var(--mute);font-weight:400}td:first-child{font-variant-numeric:tabular-nums}
+footer{padding:12px 4px 0}
+@media(min-width:760px){.hero{display:grid;grid-template-columns:1fr 300px;gap:44px;align-items:center;padding:48px 0 34px}.shot{width:300px}.go{margin-bottom:0}section{padding:26px 30px 28px}}
