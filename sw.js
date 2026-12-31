@@ -4,8 +4,8 @@
 'use strict';
 const NAME='coin-metronome-beta-files',FILES={
 "app.js":"b77b6b979bfcc0dc",
-"beta.css":"87e63015442a5fbb",
-"config.js":"4584ed9917f13899",
+"beta.css":"c809099ce6291dee",
+"config.js":"6bb0b1b2b07f8ab5",
 "dict-beta.js":"a6dc58a1f7fb3b29",
 "feedback.js":"5423df18e4d2cd53",
 "icons/apple-touch-icon.png":"772b4ba6dc6fc74b",
