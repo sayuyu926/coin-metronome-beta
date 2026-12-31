@@ -28,7 +28,7 @@ const groupStart=i=>i%M().groups[0]===0,level=i=>M().sub===0&&!groupStart(i)?0:M
 const draw=()=>{const m=M();
   if(document.activeElement!==$('bpm'))$('bpm').value=st.bpm;$('bpm').classList.toggle('precise',!Number.isInteger(st.bpm));$('tempo').value=st.bpm;
   $('bpmunit').textContent=m.unit;$('bpmunit').title='每分鐘 '+m.of+' 的數量';
-  $('group').value=st.meter;$('tone').value=st.tone;$('vol').value=st.vol;$('coins').textContent='×'+st.coins;
+  $('group').value=st.meter;$('tone').value=st.tone;$('vol').value=st.vol;picks();$('coins').textContent='×'+st.coins;
   for(const b of document.querySelectorAll('.steps button'))b.disabled=+b.dataset.d<0?st.bpm<=20:st.bpm>=300;
   if($('cells').dataset.meter!==st.meter){$('cells').dataset.meter=st.meter;const w=['靜音','弱','中','強'];
     $('cells').replaceChildren(...m.cells.map((l,i)=>{const c=document.createElement('div'),k=document.createElement('i');c.setAttribute('role','img');c.className='cell'+(level(i)?'':' off');c.dataset.group=Math.floor(i/m.groups[0]);if(groupStart(i))c.dataset.boundary=1;c.setAttribute('aria-label','第 '+(i+1)+' 格，'+w[l]+(level(i)?'':'（僅大拍時不播放）'));k.style.setProperty('--h',[0,28,60,100][l]+'%');c.append(k);return c}))}
@@ -135,9 +135,18 @@ $('tone').onchange=e=>{st.tone=e.target.value;draw()};$('vol').oninput=e=>{st.vo
 /* full screen is a wide picture. A phone held upright: Android can be asked to turn the screen; an iPhone cannot, and may have its
    rotation locked, so there the page itself lies on its side. Once the screen really is wide, nothing has to be turned */
 const upright=matchMedia('(orientation:portrait) and (pointer:coarse)'),turn=()=>document.body.classList.toggle('turned',upright.matches&&document.body.classList.contains('wide'));
-upright.addEventListener('change',turn);
+/* like a video: laying the phone down opens full screen, holding it up again closes it. With the rotation locked nothing of this
+   happens and the button does it. The least width keeps an open keyboard from looking like a phone on its side */
+const lying=matchMedia('(orientation:landscape) and (pointer:coarse) and (max-height:500px) and (min-width:480px)');
+upright.addEventListener('change',()=>{if(upright.matches)full(false);turn()});lying.addEventListener('change',()=>{if(lying.matches)full(true)});
 const full=on=>{const c=document.body.classList;if(c.contains('wide')===on)return;c.toggle('wide',on);c.remove('more');turn();$('more').hidden=!on;more();$('zoom').textContent=on?'離開全螢幕':'全螢幕';$('zoom').setAttribute('aria-pressed',on);scrollTo(0,0);native(on)};
 const native=async on=>{const d=document;try{if(!on){if(d.fullscreenElement)await d.exitFullscreen();return}if(!d.documentElement.requestFullscreen)return;if(!d.fullscreenElement)await d.documentElement.requestFullscreen({navigationUI:'hide'});if(upright.matches)await screen.orientation?.lock?.('landscape')}catch{}};
+/* the phone's own menus do not turn with the page: while it lies on its side, these buttons and one list take their place */
+const TONES={coin:'金幣聲',wood:'木魚',beep:'電子嗶聲',click:'短促滴答'},PICK={group:['拍號',()=>Object.entries(METER).map(([v,m])=>[v,m.name])],tone:['音色',()=>Object.entries(TONES)]};
+const picks=()=>{for(const b of document.querySelectorAll('.pick')){const [,list]=PICK[b.dataset.for],t=list().find(([v])=>v===$(b.dataset.for).value)[1];if(b.dataset.v!==t){b.dataset.v=t;b.textContent=t}}};
+for(const b of document.querySelectorAll('.pick'))b.onclick=e=>{e.preventDefault();const s=$(b.dataset.for),[title,list]=PICK[b.dataset.for];$('pickTitle').textContent=title;
+  $('pickList').replaceChildren(...list().map(([v,n])=>{const o=document.createElement('button');o.type='button';o.setAttribute('role','radio');o.dataset.v=v;o.setAttribute('aria-checked',v===s.value);o.textContent=n;o.onclick=()=>{$('pickDialog').close();if(v===s.value)return;s.value=v;s.dispatchEvent(new Event('change'))};return o}));$('pickDialog').showModal();$('pickList').querySelector('[aria-checked=true]').focus()};
+$('pickClose').onclick=()=>$('pickDialog').close();$('pickDialog').onclick=e=>{if(e.target===$('pickDialog'))$('pickDialog').close()};
 const more=()=>{const on=document.body.classList.contains('more');$('more').textContent=on?'收起':'設定';$('more').setAttribute('aria-expanded',on)};
 $('more').onclick=()=>{document.body.classList.toggle('more');more()};
 $('zoom').onclick=e=>{e.stopPropagation();full(!document.body.classList.contains('wide'))};
@@ -192,5 +201,5 @@ const bar=document.querySelector('meta[name=theme-color]'),tint=()=>{const c=get
 new MutationObserver(tint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-ui-theme','style']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',tint);
 
 try{load(JSON.parse(localStorage.getItem(STORE)))}catch{}homeLoc();
-draw();tint();weather();Scene.disc?.($('disc'));$('version').textContent=window.BETA?.version||'';requestAnimationFrame(frame);
+draw();tint();weather();Scene.disc?.($('disc'));$('version').textContent=window.BETA?.version||'';requestAnimationFrame(frame);if(lying.matches)full(true);
 })();

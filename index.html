@@ -22,8 +22,8 @@
 <div class="speed" id="speed"><div class="steps"><button data-d="-5">−5</button><button data-d="-1">−1</button></div><input type="range" id="tempo" min="20" max="300" step="1" aria-label="速度"><div class="steps"><button data-d="1">＋1</button><button data-d="5">＋5</button></div></div>
 <div id="cells" role="group" aria-label="節拍指示"></div>
 <div class="quick" id="quick">
-<label>拍號<select id="group" aria-label="基本拍號"></select></label>
-<label class="tone">音色<select id="tone"><option value="coin">金幣聲</option><option value="wood">木魚</option><option value="beep">電子嗶聲</option><option value="click">短促滴答</option></select></label>
+<label>拍號<select id="group" aria-label="基本拍號"></select><button type="button" class="pick" data-for="group" aria-haspopup="dialog"></button></label>
+<label class="tone">音色<select id="tone"><option value="coin">金幣聲</option><option value="wood">木魚</option><option value="beep">電子嗶聲</option><option value="click">短促滴答</option></select><button type="button" class="pick" data-for="tone" aria-haspopup="dialog"></button></label>
 <label class="vol">音量<input type="range" id="vol" min="0" max="100"></label></div>
 <p id="basicStatus" class="small" role="status" hidden></p>
 </section></div></main>
@@ -48,6 +48,7 @@
 <label class="sw"><input type="checkbox" id="items">收集金幣（關閉後改成音符和休止符）</label>
 <div class="row" id="resetrow" style="margin-top:8px"><button id="reset">金幣歸零</button></div>
 </section></dialog>
+<dialog id="pickDialog" aria-labelledby="pickTitle"><div class="look-dialog-heading"><h2 id="pickTitle">拍號</h2><button type="button" id="pickClose">完成</button></div><div id="pickList" role="radiogroup" aria-labelledby="pickTitle"></div></dialog>
 <dialog id="album" aria-labelledby="albumTitle">
 <div class="look-dialog-heading"><h2 id="albumTitle">冒險收藏冊</h2><button data-a="close" type="button">完成</button></div>
 <div class="seg" data-a="tabs" role="group" aria-label="收藏冊頁面"><button type="button" data-v="book">收藏冊</button><button type="button" data-v="show">彩蛋預覽</button></div>
