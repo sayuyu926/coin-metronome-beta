@@ -24,9 +24,11 @@ matchMedia('(display-mode:standalone)').addEventListener('change',draw);
 const hash=()=>{if(location.hash!=='#install')return;history.replaceState(null,'',location.pathname+location.search);if(!installed())open()};addEventListener('hashchange',hash);draw();hash();
 
 /* A new version waits until it is asked for: nobody loses the beat in the middle of practising */
-if('serviceWorker' in navigator&&/^http/.test(location.protocol)){
-  let asked=false;const ready=w=>{if(w&&navigator.serviceWorker.controller){$('update').hidden=false;$('updateNow').onclick=()=>{asked=true;w.postMessage('now')}}};
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(asked)location.reload()});
-  addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{ready(r.waiting);r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed')ready(w)})});
+// a preview inside another page may not even look at navigator.serviceWorker
+const workers=(()=>{try{return /^http/.test(location.protocol)?navigator.serviceWorker:null}catch{return null}})();
+if(workers){
+  let asked=false;const ready=w=>{if(w&&workers.controller){$('update').hidden=false;$('updateNow').onclick=()=>{asked=true;w.postMessage('now')}}};
+  workers.addEventListener('controllerchange',()=>{if(asked)location.reload()});
+  addEventListener('load',()=>workers.register('sw.js',{updateViaCache:'none'}).then(r=>{ready(r.waiting);r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed')ready(w)})});
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}))}
 })();
