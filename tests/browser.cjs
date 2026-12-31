@@ -20,6 +20,8 @@ const T={
 async basic(){const W=await site(),p=await open(W,{init:HITS});
   const got=[...new Set(W.log.map(u=>u.slice(21)))];ok(!got.some(f=>/analysis|live-|map-ui|timeline/.test(f)),'nothing of the advanced version is loaded');
   eq(await p.evaluate(()=>['進階','YouTube','麥克風'].filter(t=>document.body.textContent.includes(t))),[],'no advanced words on the page');
+  // Safari reads a relative address in --p from the folder of the style sheet: only full addresses work everywhere
+  eq(await p.evaluate(async()=>{const u=[...document.querySelectorAll('#who i,#place i')].map(i=>/url\(['"]?([^'")]+)/.exec(i.style.getPropertyValue('--p'))[1]);return[u.length,u.every(x=>/^http/.test(x)),(await Promise.all(u.map(x=>fetch(x).then(r=>r.ok)))).every(Boolean)]}),[9,true,true],'nine pictures to choose from, with full addresses');
   await p.selectOption('#tone','click');await p.fill('#bpm','120');await p.press('#bpm','Enter');await p.click('#play');await p.waitForTimeout(3300);
   const h=await p.evaluate(()=>hits.map(x=>x[0])),d=h.slice(1).map((t,i)=>t-h[i]);ok(h.length>=6&&d.every(x=>Math.abs(x-.5)<.001),'120 BPM: a click every 0.5 s',JSON.stringify(d));ok(await p.evaluate(()=>hits.every(([t,n])=>t>n)),'every click is planned ahead');
   const coins=await p.evaluate(()=>+document.getElementById('coins').textContent.slice(1));ok(coins>=5&&coins<=8,'a coin for every beat',coins);ok(await p.locator('#cells .on').count()===1,'the beat is shown');

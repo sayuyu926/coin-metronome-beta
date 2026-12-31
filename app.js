@@ -143,8 +143,10 @@ $('basicLook').onclick=()=>$('basicLookDialog').showModal();$('basicLookClose').
 /* characters, places, daylight and weather */
 const CH=['探險家','旅行家','狐狸','攝影師','星星學徒','浣熊'],PL={river:['河邊','40%'],town:['中世紀街道','30%'],forest:['樹林','55%']},WX={clear:'晴',cloudy:'多雲',rain:'雨',storm:'雷雨',snow:'雪',fog:'霧'};
 const CITY={台北:[25.04,121.56],新北:[25.01,121.46],基隆:[25.13,121.74],桃園:[24.99,121.3],新竹:[24.81,120.97],苗栗:[24.56,120.82],台中:[24.15,120.67],彰化:[24.08,120.54],南投:[23.91,120.69],雲林:[23.71,120.54],嘉義:[23.48,120.45],台南:[22.99,120.21],高雄:[22.63,120.3],屏東:[22.68,120.49],宜蘭:[24.76,121.75],花蓮:[23.98,121.6],台東:[22.76,121.14],澎湖:[23.57,119.58],金門:[24.43,118.32],馬祖:[26.16,119.95],香港:[22.3,114.17],東京:[35.68,139.69],大阪:[34.69,135.5],首爾:[37.57,126.98],新加坡:[1.35,103.82],吉隆坡:[3.14,101.69],倫敦:[51.51,-.13],巴黎:[48.86,2.35],柏林:[52.52,13.4],維也納:[48.21,16.37],紐約:[40.71,-74.01],洛杉磯:[34.05,-118.24],溫哥華:[49.28,-123.12],雪梨:[-33.87,151.21]};
-$('who').innerHTML=CH.map((n,i)=>`<button data-v="${i+1}"><i style="--p:url(shared/assets/chars/${i+1}00.webp)"></i><span>${n}</span></button>`).join('');
-$('place').innerHTML=Object.entries(PL).map(([k,[n,x]])=>`<button data-v="${k}"><i style="--p:url(shared/assets/${k}.webp);--x:${x}"></i><span>${n}</span></button>`).join('');
+// full addresses: Safari reads a relative one from the folder of the style sheet that uses it, not from this page
+const art=f=>new URL('shared/assets/'+f+'.webp',document.baseURI).href;
+$('who').innerHTML=CH.map((n,i)=>`<button data-v="${i+1}"><i style="--p:url('${art(`chars/${i+1}00`)}')"></i><span>${n}</span></button>`).join('');
+$('place').innerHTML=Object.entries(PL).map(([k,[n,x]])=>`<button data-v="${k}"><i style="--p:url('${art(k)}');--x:${x}"></i><span>${n}</span></button>`).join('');
 $('where').innerHTML='<option value="">選擇地點</option><option value="me">用我現在的位置</option>'+Object.keys(CITY).map(c=>`<option value="${c}">${c}</option>`).join('');
 for(const k of ['who','skin','face','pet','place','time','egg'])$(k).onclick=e=>{const b=e.target.closest('button');if(!b)return;st[k]=k=='who'||k=='skin'?+b.dataset.v:b.dataset.v;draw()};
 $('realt').onchange=e=>{st.realt=e.target.checked;draw()};$('realw').onchange=e=>{st.realw=e.target.checked;draw();weather(1)};$('wxm').onchange=e=>{st.wxm=e.target.value;draw()};
