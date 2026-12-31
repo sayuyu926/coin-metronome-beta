@@ -1,0 +1,142 @@
+/* The appearance layer intentionally recolours the UI only; the pixel scene,
+   weather, character sprites and music state are not changed. */
+:root {
+  --accent-hi: color-mix(in srgb, var(--gold), #fff 48%);
+  --mode-platform: light-dark(#8d829d,#4a537f);
+  --mode-lip: light-dark(#d0c6d9,#7980ac);
+}
+:root[data-ui-theme="forest"] {
+  color-scheme:light;
+  --bg:#dce5d1;--panel:#f2f5e8;--well:#e3ebd5;--field:#fbfcf5;
+  --ink:#243c30;--mute:#516653;--edge:#344a3b;--trim:#85974e;--rule:#bacba8;
+  --btn:#f8faf0;--btnlo:#c7d7b1;--gold:#a5cb77;--goldlo:#588840;--on:#1c301d;
+  --act:#3c733d;--err:#9a3139;--mode-platform:#7e9275;--mode-lip:#c2d0b8;
+}
+:root[data-ui-theme="sky"] {
+  color-scheme:light;
+  --bg:#d5e4ef;--panel:#eff5fa;--well:#e0ecf5;--field:#fbfdff;
+  --ink:#213650;--mute:#4b617c;--edge:#344c66;--trim:#6b9abd;--rule:#b9cedf;
+  --btn:#fcfdff;--btnlo:#c3d9e8;--gold:#85c5e9;--goldlo:#3985be;--on:#15334a;
+  --act:#255d91;--err:#9c3442;--mode-platform:#7e92ad;--mode-lip:#c9d9e6;
+}
+:root[data-ui-theme="rose"] {
+  color-scheme:light;
+  --bg:#ead7db;--panel:#fff1ee;--well:#f5e4e4;--field:#fff9f8;
+  --ink:#4b2e3a;--mute:#775260;--edge:#633c4d;--trim:#c07b88;--rule:#e2bec8;
+  --btn:#fff8f7;--btnlo:#e5c2c8;--gold:#f0a6b0;--goldlo:#bd677a;--on:#4e2737;
+  --act:#983c60;--err:#a5243a;--mode-platform:#a58da3;--mode-lip:#e0ccda;
+}
+:root[data-ui-theme="amber"] {
+  color-scheme:light;
+  --bg:#e8d6b9;--panel:#fff2d9;--well:#f4e2bd;--field:#fffaee;
+  --ink:#432d22;--mute:#795844;--edge:#674639;--trim:#c58e4e;--rule:#debd85;
+  --btn:#fff8e8;--btnlo:#e0bd8b;--gold:#edaa64;--goldlo:#b86b35;--on:#422312;
+  --act:#994b30;--err:#a82930;--mode-platform:#b18f80;--mode-lip:#d9c7bb;
+}
+/* Main level selector: two real keys, each with a chunky rim, bright top,
+   weighted bottom and a lower chassis, like the other pixel-game controls. */
+#level {
+  display:flex;gap:9px;align-items:center;flex:none;min-height:0;
+  padding:2px 2px 7px;margin-right:auto;overflow:visible;box-shadow:none;
+}
+#level button {
+  --mode-face:var(--btn);--mode-low:var(--btnlo);--mode-text:var(--ink);
+  position:relative;display:grid;place-items:center;padding:5px 16px 9px;
+  min-height:43px;min-width:80px;line-height:1.15;font-size:17px;
+  border:2px solid var(--edge);border-radius:0;color:var(--mode-text);
+  background:var(--mode-face);white-space:nowrap;
+  box-shadow:inset 0 2px color-mix(in srgb,var(--mode-face),#fff 62%),
+    inset 2px 0 color-mix(in srgb,var(--mode-face),#fff 35%),
+    inset -2px 0 var(--mode-low),inset 0 -7px var(--mode-low),
+    0 3px 0 0 var(--mode-lip),0 5px 0 0 var(--mode-platform),
+    0 7px 0 0 var(--edge),-2px 4px 0 0 var(--edge),2px 4px 0 0 var(--edge);
+  transform:translateY(0);touch-action:manipulation;transition:transform .08s;
+}
+#level button[aria-pressed="true"],#level button.sel {
+  --mode-face:var(--gold);--mode-low:var(--goldlo);--mode-text:var(--on);
+  transform:translateY(3px);padding-bottom:6px;padding-top:8px;
+  box-shadow:inset 0 2px color-mix(in srgb,var(--mode-face),#fff 45%),
+    inset 2px 0 color-mix(in srgb,var(--mode-face),#fff 30%),
+    inset -2px 0 var(--mode-low),inset 0 -4px var(--mode-low),
+    0 2px 0 var(--mode-platform),0 4px 0 var(--edge),
+    -2px 2px 0 var(--edge),2px 2px 0 var(--edge);
+}
+#level button:active {
+  transform:translateY(4px);padding:8px 16px 6px;
+  box-shadow:inset 0 3px var(--mode-low),0 3px 0 var(--edge),-2px 1px 0 var(--edge),2px 1px 0 var(--edge);
+}
+#level button:focus-visible {outline:3px solid var(--act);outline-offset:5px;z-index:1}
+#themeBtn {flex:none;display:inline-flex;gap:7px;align-items:center;justify-content:center;white-space:nowrap;min-width:72px;padding-inline:12px;min-height:43px}
+#themeBtn::before {content:"";width:14px;height:14px;flex:none;border:1px solid var(--edge);background:conic-gradient(var(--gold) 0 25%, var(--panel) 25% 50%, var(--act) 50% 75%, var(--btnlo) 75% 100%);box-shadow:1px 1px var(--edge)}
+#themeDialog {width:min(460px,calc(100vw - 28px));max-height:calc(100dvh - 28px);max-height:calc(100svh - 28px);overflow:auto}
+#themeDialog h2{margin-bottom:5px}
+#themeDialog .theme-intro{margin-bottom:15px}
+.theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.theme-card{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:7px 8px 9px!important;min-height:72px!important;box-shadow:inset 0 -4px var(--btnlo);text-align:left;font-size:15px!important;line-height:1.2;background:var(--field);color:var(--ink)}
+.theme-card[aria-pressed=true]{outline:2px solid var(--act);outline-offset:1px;box-shadow:inset 0 -4px var(--goldlo);background:var(--panel);border-color:var(--act)}
+.theme-card:active{transform:translateY(2px)}
+.theme-card .theme-swatch{display:grid;grid-template-columns:repeat(4,1fr);height:24px;border:1px solid var(--edge);gap:0}
+.theme-card .theme-swatch i{display:block;min-width:0}
+.theme-card .theme-caption{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.theme-card .theme-check{font-family:sans-serif;font-size:15px;font-weight:700;color:var(--act);visibility:hidden}
+.theme-card[aria-pressed=true] .theme-check{visibility:visible}
+.theme-custom{border:1px solid var(--rule);padding:10px;display:grid;gap:7px;margin-top:13px}
+.theme-custom .theme-inline{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.theme-custom .theme-inline label{margin:0;font-size:14px;display:flex;align-items:center;gap:7px;flex:1 1 125px}
+.theme-custom input[type=color]{display:block;width:34px;height:34px;min-width:34px;border:2px solid var(--edge);padding:1px;background:var(--field);cursor:pointer}
+.theme-custom button{width:100%;min-height:40px}
+.theme-custom .small{margin:0!important}
+.theme-footer{justify-content:flex-end}
+.theme-footer button {min-width:92px}
+#themeNotice{margin-top:8px;font-size:13px;color:var(--mute)}
+/* Recolour the rhythm indicators and controls that used fixed golden pigments. */
+#cells i{background:linear-gradient(var(--accent-hi),var(--gold) 30%,var(--goldlo))}
+input[type=range]::-webkit-slider-thumb{background:linear-gradient(90deg,var(--accent-hi) 0 4px,var(--gold) 4px 15px,var(--goldlo) 15px)}
+input[type=range]::-moz-range-thumb{background:var(--gold)}
+.rm-root .rm-block::before{background:color-mix(in srgb,var(--gold),var(--btnlo) 25%);border-top-color:var(--goldlo)}
+.rm-root .rm-block[data-band="1"]::before{background:#7fa590;border-top-color:#4a795b}
+.rm-root .rm-block[data-band="2"]::before{background:#b2a0d0;border-top-color:#8e76b3}
+.rm-root .rm-block.rm-playing::before{background:var(--gold);border-top-color:var(--goldlo)}
+/* Keep controls readable and touchable without forcing horizontal scroll. */
+@media(max-width:620px){
+  .top{gap:10px;flex-wrap:wrap;justify-content:flex-start}
+  #level{margin:0 0 0 auto;gap:8px;padding-bottom:7px}
+  #level button{min-width:66px;padding-inline:10px;font-size:16px}
+  #level button:active{padding-inline:10px}
+  #themeBtn{padding-inline:8px;font-size:15px}
+  .songbar{flex:1 1 100%}
+}
+@media(max-width:365px){
+  .top{gap:7px}
+  #level{margin-right:auto;margin-left:0;gap:7px}
+  #level button{min-width:62px;font-size:15px}
+  #themeBtn{min-width:56px;padding-inline:6px}
+  #themeBtn::before{display:none}
+}
+@media(prefers-reduced-motion:reduce){#level button{transition:none}}
+/* View actions sit alongside the level keys. The song menu may wrap to its
+   own row, while in basic view the empty song menu does not take any space. */
+.view-actions{display:flex;align-items:center;gap:8px;flex:none}
+.view-actions button{white-space:nowrap}
+/* tablets: one row as long as the labels of the chosen language fit, otherwise the songs go below */
+@media(min-width:681px) and (max-width:1000px){
+  .top{flex-wrap:wrap}
+  .top .songbar{flex:1 1 250px;min-width:0}
+  .top .songbar select{min-width:0}
+  .top .view-actions{margin-left:auto}
+}
+html[lang=ja] .tabs button,html[lang=ja] [data-mode]{word-break:normal;overflow-wrap:anywhere;line-height:1.2}
+#place span{hyphens:auto;overflow-wrap:anywhere}
+html[lang=de] .tabs button{padding-inline:1px}
+@media(max-width:680px){
+  .top{flex-wrap:wrap;justify-content:flex-start}
+  .top #level{margin-left:auto;margin-right:0}
+  .top .view-actions{margin-left:auto;gap:6px}
+  .top .songbar{flex:1 1 100%}
+}
+@media(max-width:440px){
+  .top h1{font-size:18px}
+  .top .view-actions{flex:1 1 auto;justify-content:flex-end}
+  .top .view-actions button{min-height:40px;font-size:14px;padding-inline:8px}
+}
+#level:active{padding:2px 2px 7px}

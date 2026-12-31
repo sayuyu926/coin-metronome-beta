@@ -1,0 +1,24 @@
+/* The Apps Script program, run against a small stand-in for Google's services.   node --test tests/backend.test.cjs */
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path'),vm=require('vm');
+const CODE=fs.readFileSync(path.join(__dirname,'../tools/feedback-backend.gs'),'utf8');
+const world=()=>{const props={},books={},chain=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'' :chain(),apply:()=>chain()});
+  const sheet=name=>{const rows=[];return{rows,setName(n){name=n;return this},get name(){return name},getLastRow:()=>rows.length,appendRow:r=>rows.push(r),setFrozenRows(){},setColumnWidth(){},setColumnWidths(){},
+    getRange(r,c,h=1,w=1){if(typeof r==='string')return chain();const cell={setValues(v){v.forEach((x,i)=>{const row=rows[r-1+i]||=[];x.forEach((y,j)=>row[c-1+j]=y)});return cell},setValue(v){return cell.setValues([[v]])},getValues:()=>Array.from({length:h},(_,i)=>Array.from({length:w},(_,j)=>rows[r-1+i]?.[c-1+j]??'')),setFontWeight:()=>cell,setBackground:()=>cell,setFontSize:()=>cell,setNumberFormat:()=>cell};return cell}}};
+  const box={console:{error(){}},Logger:{log(){}},LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){}})},Utilities:{formatDate:()=>box.day||'2027-01-01'},
+    PropertiesService:{getScriptProperties:()=>({getProperty:k=>props[k]??null,setProperty:(k,v)=>{props[k]=v}})},ContentService:{MimeType:{JSON:1},createTextOutput:t=>({t,setMimeType(){return this}})},
+    SpreadsheetApp:{flush(){},openById:id=>books[id],create(){const id='b'+Object.keys(books).length,list=[sheet('工作表1')];return books[id]={getId:()=>id,getUrl:()=>'url',getSheets:()=>list,getSheetByName:n=>list.find(s=>s.name===n),insertSheet(n,i){const s=sheet(n);list.splice(i,0,s);return s}}}}};
+  vm.createContext(box);vm.runInContext(CODE,box);const post=o=>JSON.parse(box.doPost({postData:{contents:typeof o==='string'?o:JSON.stringify(o)}}).t);
+  return{box,books,post,rows:()=>Object.values(books)[0]?.getSheetByName('回覆').rows.slice(1)||[]}};
+const id=n=>n.toString(16).padStart(24,'0'),good=(n=1,more={})=>({v:1,id:id(n),version:'0.1.0',lang:'zh-Hant',rate:{all:5,ease:4,sound:null,look:3},role:'老師',wants:['更多拍號和細分','更多角色和場景'],like:'貓',fix:'',env:{device:'iPhone',browser:'Safari 26',screen:'390×844',app:true},trap:'',...more});
+test('one answer becomes one row under the right heads',()=>{const w=world();assert.deepEqual(w.post(good()),{ok:true});const head=w.books.b0.getSheetByName('回覆').rows[0],r=w.rows()[0];assert.equal(r.length,head.length);const o=Object.fromEntries(head.map((h,i)=>[h,r[i]]));
+  assert.equal(o['整體感覺'],5);assert.equal(o['節拍聲清楚'],'');assert.equal(o['身分'],'老師');assert.equal(o['最想要的功能'],'更多拍號和細分、更多角色和場景');assert.equal(o['從主畫面開啟'],'是');assert.equal(o['編號'],id(1))});
+test('the overview reads the columns it names',()=>{const w=world();w.post(good());const head=w.books.b0.getSheetByName('回覆').rows[0],out=w.books.b0.getSheetByName('總覽').rows.flat().filter(x=>typeof x==='string'),col=h=>String.fromCharCode(65+head.indexOf(h));
+  for(const h of ['整體感覺','操作容易','節拍聲清楚','喜歡畫面'])assert.ok(out.includes(`=IFERROR(AVERAGE('回覆'!${col(h)}2:${col(h)}),"")`),h);
+  for(const [h,x] of [['身分','老師'],['裝置','iPhone'],['從主畫面開啟','是']])assert.ok(out.includes(`=COUNTIF('回覆'!${col(h)}2:${col(h)},"${x}")`),h);assert.ok(out.includes(`=COUNTIF('回覆'!${col('最想要的功能')}2:${col('最想要的功能')},"*更多拍號和細分*")`))});
+test('choices in the page and in the overview are the same words',()=>{const page=fs.readFileSync(path.join(__dirname,'../feedback.js'),'utf8'),list=n=>[...new RegExp(n+'=\\[([^\\]]*)\\]').exec(page)[1].matchAll(/'([^']+)'/g)].map(m=>m[1]);for(const x of [...list('ROLES'),...list('WANTS')])assert.ok(CODE.includes(`'${x}'`),x)});
+test('the same answer sent twice counts once',()=>{const w=world();w.post(good());assert.deepEqual(w.post(good()),{ok:true});assert.equal(w.rows().length,1);w.post(good(2));assert.equal(w.rows().length,2)});
+test('text can never become a formula',()=>{const w=world();w.post(good(1,{like:'=IMPORTXML("x")',fix:' +1',role:'@a',wants:['=1'],lang:'-1',env:{device:'=2',browser:'=3',screen:'=4'},version:'=5'}));for(const v of w.rows()[0].slice(1,-1))if(typeof v==='string')assert.ok(!/^\s*[=+\-@]/.test(v),v)});
+test('damaged, empty, oversized and robot answers are not stored',()=>{const w=world();for(const x of ['','{',"x".repeat(13000),good(1,{v:2}),good(1,{id:'x'}),good(1,{rate:{}}),good(1,{rate:{all:9}}),'null'])assert.equal(w.post(x).ok,false);w.post(good(1,{trap:'http://x'}));assert.equal(w.rows().length,0);
+  w.post(good(3,{like:5,wants:'x',role:null,env:null}));assert.equal(w.rows().length,1)});
+test('long texts are cut and a day has a limit',()=>{const w=world();w.post(good(1,{like:'長'.repeat(900)}));assert.equal(w.rows()[0][7].length,800);for(let i=2;i<=500;i++)w.post(good(i));assert.equal(w.post(good(501)).ok,false);w.box.day='2027-01-02';assert.equal(w.post(good(501)).ok,true)});

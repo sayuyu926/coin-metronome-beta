@@ -1,0 +1,11 @@
+/* Language menu. Loaded last. */
+#lang{flex:none;width:auto;height:46px;padding:0 8px;font-size:16px;margin-right:auto}
+#lang+.view-actions{margin-left:0}
+.top #level{margin-right:0}
+html[lang=ja] body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP","Noto Sans CJK JP",sans-serif}
+/* The pixel font holds Traditional Chinese shapes; use it in Japanese for kana and Latin, and let a Japanese font draw what it lacks. */
+html[lang=ja] :is(h1,h2,h3,button,.btn,.px,select,summary,legend,#facts b,.rm-song,.rm-seg-head b){font-family:Cubic,"Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP","Noto Sans CJK JP",sans-serif}
+@media(max-width:680px){.top #lang{margin-right:0}}
+@media(max-width:440px){#lang{height:40px;font-size:14px;padding:0 4px}}
+html:is([lang=en],[lang=de]) #who{grid-template-columns:repeat(3,minmax(0,1fr))}
+html[lang=ja] .tabs button{font-size:14px;padding-inline:1px;word-break:keep-all}

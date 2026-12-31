@@ -1,0 +1,2 @@
+Copied by tools/sync.cjs from https://github.com/sayuyu926/coin-metronome commit 5a8253ff3a05fa05dba131259372ba13c16dc884
+Do not edit here.

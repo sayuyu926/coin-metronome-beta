@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "金幣節拍器（公測版）",
+  "short_name": "金幣節拍器",
+  "description": "像素風節拍器：角色跟著速度走、跑、跳，每一拍收集一枚金幣。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#22306a",
+  "theme_color": "#e6dcc6",
+  "categories": ["music", "education"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "screenshots": [
+    {"src": "icons/screen-phone.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "手機畫面"},
+    {"src": "icons/screen-wide.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "電腦畫面"}
+  ]
+}
