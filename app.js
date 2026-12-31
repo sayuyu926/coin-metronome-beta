@@ -62,8 +62,10 @@ try{const w=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessag
 /* a phone on the music stand must not go dark while the beat goes on */
 const awake=async on=>{try{if(!on){const w=wake;wake=null;return await w?.release()}if(!navigator.wakeLock||wake||document.hidden)return;const w=await navigator.wakeLock.request('screen');if(!playing||wake)return w.release();wake=w;w.addEventListener('release',()=>{if(wake===w)wake=null})}catch{}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden||!playing)return;awake(true);if(ctx.state!=='running')ctx.resume().catch(()=>stop())});
-const running=on=>{playing=on;$('play').textContent=on?'停止':'開始';awake(on)};
-const stop=()=>{running(false);halt()};
+const running=on=>{playing=on;$('play').textContent=on?'停止':'開始';awake(on);document.body.toggleAttribute('data-playing',on);document.dispatchEvent(new Event('metronome'))};
+const stop=()=>{running(false);halt();keep()};
+// coins of the last minutes are kept too when the page is closed or left while it plays
+addEventListener('pagehide',keep);document.addEventListener('visibilitychange',()=>{if(document.hidden)keep()});
 const toggle=async()=>{if(playing)return stop();try{await audio()}catch{return say('瀏覽器擋住了聲音，請再按一次開始。',1)}if(playing)return;say('');cell=last=0;justStarted=true;next=ctx.currentTime+.08;running(true)};
 
 const still=matchMedia('(prefers-reduced-motion:reduce)');

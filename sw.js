@@ -3,9 +3,9 @@
    as a whole. Other sites on the same address have caches too; only names starting with NAME are ever touched here. */
 'use strict';
 const NAME='coin-metronome-beta-files',FILES={
-"app.js":"c40883c93f16a490",
-"beta.css":"c809099ce6291dee",
-"config.js":"5f55faa7062379ad",
+"app.js":"677831c894313716",
+"beta.css":"9bd9171bdb1487a1",
+"config.js":"1b08c18cb2618fef",
 "dict-beta.js":"a6dc58a1f7fb3b29",
 "feedback.js":"5423df18e4d2cd53",
 "icons/apple-touch-icon.png":"772b4ba6dc6fc74b",
@@ -13,8 +13,8 @@ const NAME='coin-metronome-beta-files',FILES={
 "icons/icon-192.png":"67f6da90f052d328",
 "icons/icon-512.png":"c44033f6375415c6",
 "icons/maskable-512.png":"7e136c207196f494",
-"index.html":"a2698769fb132921",
-"install.js":"fccbeb80659bc4c6",
+"index.html":"604a219e50b68ff9",
+"install.js":"5292d370faf387d3",
 "manifest.webmanifest":"3627a73402f7ceec",
 "shared/assets/cat.webp":"158f3964de5b62f3",
 "shared/assets/chars/100.webp":"c935663993aaa020",

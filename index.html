@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="shared/base.css"><link rel="stylesheet" href="shared/view-modes.css"><link rel="stylesheet" href="shared/theme-ui.css"><link rel="stylesheet" href="shared/egg-album.css"><link rel="stylesheet" href="shared/extras.css"><link rel="stylesheet" href="beta.css">
 </head><body class="basic">
 <header class="top"><h1>金幣節拍器</h1><span class="beta-tag px">公測版</span><select id="lang" aria-label="語言" title="語言"></select><div class="view-actions"><button type="button" id="basicLook">角色場景</button><button type="button" id="themeBtn">配色</button></div></header>
+<div id="update" class="beta-update" role="status" hidden><span>有新版本可以用。</span><button type="button" id="updateNow" class="y">更新</button></div>
 <main id="app">
 <div id="left">
 <div id="stage"><canvas id="scene" role="img" aria-label="角色在風景中跟著節拍前進，點一下開始或停止"></canvas><div class="hud px"><div><span id="purse"><canvas class="disc" id="disc" width="20" height="20"></canvas><b id="coins">0</b></span><b id="gait">休息中</b></div><div id="sky"></div></div><div id="eggToast" role="status" hidden></div><button id="zoom" aria-pressed="false">放大場景</button></div>
@@ -26,7 +27,6 @@
 <p id="basicStatus" class="small" role="status" hidden></p>
 </section></div></main>
 <footer class="beta-bar">
-<div id="update" class="beta-update" role="status" hidden><span>有新版本可以用。</span><button type="button" id="updateNow" class="y">更新</button></div>
 <div class="beta-actions"><button type="button" id="installOpen"><img src="icons/icon-192.png" alt="" width="28" height="28">加入主畫面</button><button type="button" id="feedbackOpen"><canvas class="disc" id="fbCoin" width="20" height="20" aria-hidden="true"></canvas>給我回饋</button></div>
 <p class="small"><span>公測版</span> <span id="version" translate="no"></span>　<span>設定和收藏只存在這台裝置。</span></p>
 </footer>

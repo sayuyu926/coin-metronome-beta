@@ -23,12 +23,23 @@ addEventListener('appinstalled',()=>{offer=null;done=true;draw();say('已加入�
 matchMedia('(display-mode:standalone)').addEventListener('change',draw);
 const hash=()=>{if(location.hash!=='#install')return;history.replaceState(null,'',location.pathname+location.search);if(!installed())open()};addEventListener('hashchange',hash);draw();hash();
 
-/* A new version waits until it is asked for: nobody loses the beat in the middle of practising */
+/* A new version takes over by itself only on a page nobody has touched yet. Otherwise it waits for the button at the top,
+   which comes when the beat has stopped: nobody is thrown out of practising or of a form */
 // a preview inside another page may not even look at navigator.serviceWorker
 const workers=(()=>{try{return /^http/.test(location.protocol)?navigator.serviceWorker:null}catch{return null}})();
 if(workers){
-  let asked=false;const ready=w=>{if(w&&workers.controller){$('update').hidden=false;$('updateNow').onclick=()=>{asked=true;w.postMessage('now')}}};
+  const AUTO='coin-metronome-beta:auto-update';let asked=false,touched=false,next=null,h=0;
+  for(const t of ['pointerdown','keydown'])addEventListener(t,()=>{touched=true},true);
+  const busy=()=>document.body.hasAttribute('data-playing'),take=()=>{asked=true;next.postMessage('now')};
+  // once in ten minutes at most: while a version is being put online, old and new can alternate for a moment
+  const once=()=>{try{const t=+sessionStorage.getItem(AUTO);if(t&&Date.now()-t<6e5)return false;sessionStorage.setItem(AUTO,Date.now());return true}catch{return false}};
+  const offerNew=()=>{if(!next||asked)return;if(!touched&&!busy()&&!document.hidden&&!document.querySelector('dialog[open]')&&once())return take();if(!busy())$('update').hidden=false};
+  const ready=w=>{if(w&&workers.controller){next=w;offerNew()}};$('updateNow').onclick=take;
+  // tapping stops and starts again: wait a moment before the page moves
+  document.addEventListener('metronome',()=>{clearTimeout(h);if(next)h=setTimeout(offerNew,1200)});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)touched=false;else offerNew()});
   workers.addEventListener('controllerchange',()=>{if(asked)location.reload()});
   addEventListener('load',()=>workers.register('sw.js',{updateViaCache:'none'}).then(r=>{ready(r.waiting);r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed')ready(w)})});
+    if(workers.controller&&navigator.onLine!==false)r.update().catch(()=>{});
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}))}
 })();
