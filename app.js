@@ -132,9 +132,12 @@ for(const b of document.querySelectorAll('.steps button')){
 const setMeter=m=>{if(!own(METER,m)||m===st.meter)return;st.meter=m;rhythmChanged(true);draw()};
 $('group').replaceChildren(...Object.entries(METER).map(([v,m])=>{const o=document.createElement('option');o.value=v;o.textContent=m.name;return o}));$('group').onchange=e=>setMeter(e.target.value);
 $('tone').onchange=e=>{st.tone=e.target.value;draw()};$('vol').oninput=e=>{st.vol=+e.target.value;draw()};
-/* the whole screen for the scene, with a small row of controls below it. An iPhone keeps its browser bars: there the page is filled */
-const full=on=>{const c=document.body.classList;if(c.contains('wide')===on)return;c.toggle('wide',on);c.remove('more');$('more').hidden=!on;more();$('zoom').textContent=on?'離開全螢幕':'全螢幕';$('zoom').setAttribute('aria-pressed',on);scrollTo(0,0);
-  try{const d=document,p=on?!d.fullscreenElement&&d.documentElement.requestFullscreen?.({navigationUI:'hide'}):d.fullscreenElement&&d.exitFullscreen();p?.catch?.(()=>{})}catch{}};
+/* full screen is a wide picture. A phone held upright: Android can be asked to turn the screen; an iPhone cannot, and may have its
+   rotation locked, so there the page itself lies on its side. Once the screen really is wide, nothing has to be turned */
+const upright=matchMedia('(orientation:portrait) and (pointer:coarse)'),turn=()=>document.body.classList.toggle('turned',upright.matches&&document.body.classList.contains('wide'));
+upright.addEventListener('change',turn);
+const full=on=>{const c=document.body.classList;if(c.contains('wide')===on)return;c.toggle('wide',on);c.remove('more');turn();$('more').hidden=!on;more();$('zoom').textContent=on?'離開全螢幕':'全螢幕';$('zoom').setAttribute('aria-pressed',on);scrollTo(0,0);native(on)};
+const native=async on=>{const d=document;try{if(!on){if(d.fullscreenElement)await d.exitFullscreen();return}if(!d.documentElement.requestFullscreen)return;if(!d.fullscreenElement)await d.documentElement.requestFullscreen({navigationUI:'hide'});if(upright.matches)await screen.orientation?.lock?.('landscape')}catch{}};
 const more=()=>{const on=document.body.classList.contains('more');$('more').textContent=on?'收起':'設定';$('more').setAttribute('aria-expanded',on)};
 $('more').onclick=()=>{document.body.classList.toggle('more');more()};
 $('zoom').onclick=e=>{e.stopPropagation();full(!document.body.classList.contains('wide'))};
